@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Вправа 1.7 — Що підтримує, а що виснажує?</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%;font-family:-apple-system,'Segoe UI',system-ui,Roboto,sans-serif;color:#1a1a1a;background:#fff;line-height:1.6}
+.screen{display:none}.screen.active{display:block}
+
+/* ── INTRO ── */
+.intro-wrap{max-width:720px;margin:0 auto}
+.ex-header{background:#1565C0;padding:28px 24px 24px;border-radius:0 0 16px 16px;margin-bottom:28px;position:relative;overflow:hidden}
+.ex-header .star{position:absolute;right:16px;bottom:-10px;font-size:66px;color:#FFD500;font-weight:900;line-height:1;opacity:.9}
+.ex-header .b1{position:absolute;right:80px;top:10px;width:16px;height:60px;background:rgba(255,255,255,.12);border-radius:4px;transform:rotate(-15deg)}
+.ex-header .b2{position:absolute;right:105px;top:6px;width:16px;height:65px;background:rgba(255,255,255,.09);border-radius:4px;transform:rotate(-15deg)}
+.ex-header .b3{position:absolute;right:130px;top:14px;width:16px;height:55px;background:rgba(255,255,255,.06);border-radius:4px;transform:rotate(-15deg)}
+.ex-header .lbl{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.7);margin:0 0 4px}
+.ex-header h2{font-weight:800;font-size:24px;line-height:1.25;margin:0 0 10px;color:#fff;max-width:520px}
+.ex-header .badge{display:inline-block;background:rgba(255,255,255,.15);padding:8px 16px;border-radius:10px}
+.ex-header .badge p{font-size:16px;color:rgba(255,255,255,.92);margin:0;line-height:1.5}
+.intro-body{padding:0 24px 32px}
+.intro-desc{background:#EBF3FB;border-left:4px solid #1565C0;padding:16px 18px;border-radius:0 10px 10px 0;margin-bottom:20px}
+.intro-desc p{font-size:16px;line-height:1.65;color:#333}
+.intro-desc p+p{margin-top:10px}
+.intro-task{background:#EBF3FB;border:1px solid #3284e2;border-radius:10px;padding:12px 16px;margin-bottom:28px}
+.intro-task p{font-size:16px;color:#333;line-height:1.6}
+.btn-start{display:inline-flex;align-items:center;gap:8px;padding:12px 32px;background:#1565C0;color:#fff;font-family:inherit;font-weight:700;font-size:16px;border:none;border-radius:10px;cursor:pointer;transition:opacity .2s,transform .2s;letter-spacing:.02em}
+.btn-start:hover{opacity:.9;transform:translateY(-1px)}
+.ex-footer{text-align:center;padding:18px 24px 24px;border-top:2px solid #EBF3FB}
+.ex-footer p{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#bbb}
+
+/* ── GAME ── */
+.game-wrap{max-width:720px;margin:0 auto;padding:0 0 32px}
+.game-header{background:#1565C0;padding:20px 24px 18px;border-radius:0 0 16px 16px;margin-bottom:20px;position:relative;overflow:hidden}
+.game-header .star{position:absolute;right:16px;bottom:-10px;font-size:54px;color:#FFD500;font-weight:900;line-height:1;opacity:.9}
+.game-header .b1{position:absolute;right:72px;top:8px;width:13px;height:50px;background:rgba(255,255,255,.12);border-radius:4px;transform:rotate(-15deg)}
+.game-header .b2{position:absolute;right:90px;top:4px;width:13px;height:54px;background:rgba(255,255,255,.09);border-radius:4px;transform:rotate(-15deg)}
+.game-header .b3{position:absolute;right:108px;top:10px;width:13px;height:46px;background:rgba(255,255,255,.06);border-radius:4px;transform:rotate(-15deg)}
+.game-header-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-right:72px;position:relative;z-index:1}
+.game-header h2{font-size:18px;font-weight:800;color:#fff;margin:0}
+.case-progress{font-size:14px;font-weight:600;color:rgba(255,255,255,.8);white-space:nowrap;flex-shrink:0}
+
+.game-body{padding:0 24px}
+
+.progress-bar-wrap{margin-bottom:16px}
+.progress-bar-track{height:5px;background:#EBF3FB;border-radius:3px;overflow:hidden}
+.progress-bar-fill{height:100%;background:#1565C0;border-radius:3px;transition:width .4s ease}
+
+.case-num{display:inline-flex;align-items:center;gap:8px;margin-bottom:12px}
+.case-num-dot{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;background:#1565C0;color:#fff;border-radius:50%;font-size:15px;font-weight:800}
+.case-num-label{font-size:14px;font-weight:600;color:#999;text-transform:uppercase;letter-spacing:.05em}
+
+.case-box{background:#EBF3FB;border-radius:10px;padding:16px 18px;margin-bottom:14px}
+.case-box p{font-size:17px;line-height:1.65;color:#1a1a1a}
+
+.q-label{font-size:16px;font-weight:600;color:#555;margin:0 0 10px}
+
+.options-list{display:flex;flex-direction:column;gap:6px;margin-bottom:20px}
+.opt-btn{display:flex;align-items:flex-start;gap:12px;padding:12px 16px;background:#fff;border:2px solid #e0e0e0;border-radius:10px;font-size:16px;font-family:inherit;line-height:1.55;color:#1a1a1a;cursor:pointer;text-align:left;transition:border-color .2s,box-shadow .2s,transform .15s;width:100%}
+.opt-btn:hover{border-color:#1565C0;box-shadow:0 2px 8px rgba(0,0,0,.08);transform:translateY(-1px)}
+.opt-letter{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;background:#EBF3FB;border-radius:50%;font-weight:700;font-size:14px;flex-shrink:0;margin-top:1px;color:#1565C0}
+
+/* ── FEEDBACK OVERLAY ── */
+.fb-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);backdrop-filter:blur(4px);z-index:1000;align-items:center;justify-content:center;padding:1rem}
+.fb-overlay.active{display:flex}
+.fb-modal{background:#fff;border-radius:16px;max-width:580px;width:100%;max-height:90vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.18);animation:modalIn .3s ease;overflow:hidden}
+@keyframes modalIn{from{transform:translateY(16px) scale(.97);opacity:0}to{transform:translateY(0) scale(1);opacity:1}}
+.fb-stripe{height:5px;flex-shrink:0}
+.fb-stripe.correct{background:linear-gradient(90deg,#4CAF50,#66BB6A)}
+.fb-stripe.wrong{background:#E53935}
+.fb-stripe.partial{background:#FF9800}
+.fb-body{overflow-y:auto;flex:1;padding:1.2rem 1.4rem}
+.fb-chosen{font-size:14px;font-style:italic;color:#888;line-height:1.5;margin-bottom:10px;border-bottom:1px solid #f0f0f0;padding-bottom:10px}
+.fb-text{font-size:15px;line-height:1.7;color:#333}
+.fb-text strong{font-weight:700}
+.fb-footer{flex-shrink:0;padding:12px 1.4rem 1.2rem;display:flex;justify-content:flex-end;gap:8px;border-top:1px solid #f0f0f0}
+.btn-next{display:inline-flex;align-items:center;gap:8px;padding:10px 28px;background:#1565C0;color:#fff;font-family:inherit;font-weight:700;font-size:16px;border:none;border-radius:10px;cursor:pointer;transition:opacity .2s,transform .2s}
+.btn-next:hover{opacity:.9;transform:translateY(-1px)}
+.btn-back{display:inline-flex;align-items:center;gap:6px;padding:10px 20px;background:transparent;color:#888;font-family:inherit;font-weight:600;font-size:15px;border:none;cursor:pointer;transition:color .2s}
+.btn-back:hover{color:#1a1a1a}
+
+/* ── RESULT ── */
+.result-wrap{max-width:720px;margin:0 auto}
+.result-header{background:#1565C0;padding:28px 24px 24px;border-radius:0 0 16px 16px;margin-bottom:24px;position:relative;overflow:hidden}
+.result-header .star{position:absolute;right:16px;bottom:-10px;font-size:66px;color:#FFD500;font-weight:900;line-height:1;opacity:.9}
+.result-header .b1{position:absolute;right:80px;top:10px;width:16px;height:60px;background:rgba(255,255,255,.12);border-radius:4px;transform:rotate(-15deg)}
+.result-header .b2{position:absolute;right:105px;top:6px;width:16px;height:65px;background:rgba(255,255,255,.09);border-radius:4px;transform:rotate(-15deg)}
+.result-header .b3{position:absolute;right:130px;top:14px;width:16px;height:55px;background:rgba(255,255,255,.06);border-radius:4px;transform:rotate(-15deg)}
+.result-header .lbl{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.7);margin:0 0 4px}
+.result-header h2{font-weight:800;font-size:22px;color:#fff;margin:0 0 6px;max-width:480px}
+.result-score-row{display:flex;align-items:baseline;gap:10px;position:relative;z-index:1}
+.result-score-num{font-size:32px;font-weight:800;color:#FFD500;line-height:1}
+.result-score-of{font-size:16px;font-weight:600;color:rgba(255,255,255,.8)}
+.result-body{padding:0 24px 32px}
+.result-summary{background:#1565C0;border-radius:12px;padding:20px 22px;margin-bottom:20px;position:relative;overflow:hidden}
+.result-summary .star2{position:absolute;right:12px;bottom:-6px;font-size:50px;color:#FFD500;font-weight:900;line-height:1;opacity:.8}
+.result-summary h3{font-weight:800;font-size:18px;color:#FFD500;margin:0 0 8px}
+.result-summary p{font-size:16px;line-height:1.65;color:#fff;max-width:560px}
+
+.result-body-text{font-size:16px;line-height:1.7;color:#333;margin:0 0 12px}
+
+.basic-list{margin:0 0 18px;padding:0}
+.basic-item{display:flex;gap:10px;margin-bottom:8px}
+.basic-dot{flex:0 0 8px;width:8px;height:8px;background:#1565C0;border-radius:50%;margin-top:8px}
+.basic-text{font-size:16px;line-height:1.6;color:#333}
+
+.result-detail{margin-top:20px}
+.result-detail details{margin-bottom:6px}
+.result-detail summary{display:block;padding:13px 16px;background:#EBF3FB;border:2px solid #1565C0;border-radius:10px;font-size:16px;font-weight:700;cursor:pointer;color:#1565C0;list-style:none}
+.result-detail summary::-webkit-details-marker{display:none}
+.result-detail summary:hover{background:#ddeaf8}
+.result-detail .det-body{margin-top:6px;padding:14px 16px;background:#f8fafc;border-radius:8px;font-size:16px;line-height:1.7;color:#333}
+
+.btn-retry{display:inline-flex;align-items:center;gap:8px;padding:12px 32px;background:#FFD500;color:#1a1a1a;font-family:inherit;font-weight:700;font-size:16px;border:none;border-radius:10px;cursor:pointer;transition:opacity .2s,transform .2s;margin-top:20px}
+.btn-retry:hover{opacity:.9;transform:translateY(-1px)}
+
+@media(max-width:600px){
+  .intro-body,.game-body,.result-body{padding-left:16px;padding-right:16px}
+  .result-score-num{font-size:36px}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ INTRO ═══════════════ -->
+<div id="intro" class="screen active">
+  <div class="intro-wrap">
+    <div class="ex-header">
+      <div class="star">✳︎</div>
+      <div class="b1"></div><div class="b2"></div><div class="b3"></div>
+      <p class="lbl">Практична вправа до серії 1.7</p>
+      <h2>Що підтримує, а&nbsp;що&nbsp;виснажує?</h2>
+      <div class="badge"><p>Модуль 1. Роль бібліотек як простору психосоціальної підтримки</p></div>
+    </div>
+    <div class="intro-body">
+      <div class="intro-desc">
+        <p>У бібліотеці вам доводиться ухвалювати багато рішень — як реагувати на складні ситуації, як взаємодіяти з людьми, як відновлюватися після напруженого дня. Нижче ви побачите <strong>5 кейсів</strong>, які можуть траплятися у щоденній рутині.</p>
+        <p>У кожному кейсі оберіть варіант дії, який найбільше підтримує ваш ресурс. Важливо не лише ефективно діяти, а й помічати, що допомагає зберігати внутрішні сили, а що поступово призводить до виснаження.</p>
+      </div>
+      <div class="intro-task">
+        <p><strong style="color:#1565C0">Мета:</strong> навчитися обирати рішення, які допомагають підтримувати власний ресурс і&nbsp;зберігати баланс у щоденній роботі.</p>
+      </div>
+      <button class="btn-start" onclick="startGame()">Почати <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>
+    </div>
+    <div class="ex-footer"><p>&mdash; вправа 1.7 &mdash;</p></div>
+  </div>
+</div>
+
+<!-- ═══════════════ GAME ═══════════════ -->
+<div id="game" class="screen">
+  <div class="game-wrap">
+    <div class="game-header">
+      <div class="star">✳︎</div>
+      <div class="b1"></div><div class="b2"></div><div class="b3"></div>
+      <div class="game-header-inner">
+        <h2>Що підтримує, а що виснажує?</h2>
+        <div class="case-progress" id="caseProgress">Кейс 1 / 5</div>
+      </div>
+    </div>
+    <div class="game-body">
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-track"><div class="progress-bar-fill" id="progressFill" style="width:0%"></div></div>
+      </div>
+      <div id="caseContent"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════ FEEDBACK ═══════════════ -->
+<div class="fb-overlay" id="fbOverlay">
+  <div class="fb-modal">
+    <div class="fb-stripe" id="fbStripe"></div>
+    <div class="fb-body">
+      <div class="fb-chosen" id="fbChosen"></div>
+      <div class="fb-text" id="fbText"></div>
+    </div>
+    <div class="fb-footer" id="fbFooter"></div>
+  </div>
+</div>
+
+<!-- ═══════════════ RESULT ═══════════════ -->
+<div id="result" class="screen">
+  <div class="result-wrap">
+    <div class="result-header">
+      <div class="star">✳︎</div>
+      <div class="b1"></div><div class="b2"></div><div class="b3"></div>
+      <p class="lbl">Результат</p>
+      <h2>Що підтримує, а що виснажує?</h2>
+    </div>
+    <div class="result-body">
+      <div class="result-summary">
+        <div class="star2">✳︎</div>
+        <h3>Підсумкова картка</h3>
+        <p>Після виконання вправи можна помітити, що в різних ситуаціях ми обираємо різні способи дій — і не всі з них однаково підтримують наш ресурс.</p>
+      </div>
+
+      <p class="result-body-text"><strong>У щоденній роботі це проявляється у невеликих рішеннях:</strong></p>
+      <div class="basic-list">
+        <div class="basic-item"><span class="basic-dot"></span><p class="basic-text">як ми реагуємо на напругу;</p></div>
+        <div class="basic-item"><span class="basic-dot"></span><p class="basic-text">як взаємодіємо з людьми;</p></div>
+        <div class="basic-item"><span class="basic-dot"></span><p class="basic-text">як окреслюємо межі;</p></div>
+        <div class="basic-item"><span class="basic-dot"></span><p class="basic-text">як відновлюємося після навантаження.</p></div>
+      </div>
+
+      <p class="result-body-text">Саме з цих рішень поступово формується наш стан.</p>
+      <p class="result-body-text">Важливо, що не існує одного правильного способу дбати про себе. У різних ситуаціях можуть працювати різні дії. Водночас більш стійкими зазвичай є ті, які допомагають не лише змінити діяльність, а й відновити ресурс.</p>
+      <p class="result-body-text">У моделі <strong>BASIC Ph</strong> це означає залучення різних каналів: тіла, емоцій, мислення, соціальних зв'язків, цінностей, уяви й творчості.</p>
+      <p class="result-body-text">Коли ми спираємося лише на один спосіб, відновлення може бути частковим. Коли поєднуємо різні ресурси — воно стає більш повним і стійким.</p>
+      <p class="result-body-text"><strong>Які способи підтримки ви використовуєте частіше і які з них справді допомагають вам відновлюватися?</strong> Саме з цього запитання починається формування власного плану турботи про себе.</p>
+
+      <button class="btn-retry" onclick="restartGame()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+        Спробувати ще раз
+      </button>
+    </div>
+    <div class="ex-footer"><p>&mdash; вправа 1.7 &mdash;</p></div>
+  </div>
+</div>
+
+<script>
+var CASES = [
+  {
+    num: 1, total: 5,
+    situation: "Зранку ви поспішаєте на роботу. Вдома не встигли поснідати, попереду насичений день, і ви вже відчуваєте легке напруження.",
+    question: "Що робите?",
+    options: [
+      { letter:"А", text:"«Візьму щось швидке перекусити по дорозі, щоб хоч якось перекрити потребу».", type:"partial",
+        feedback:"<strong style='color:#E65100'>◐ Частково правильно.</strong> Це часткове рішення, яке підтримує ресурс, але не повністю його відновлює." },
+      { letter:"Б", text:"«Знайду можливість поснідати або запланую коротку паузу для кави з бутербродом на початку дня».", type:"correct",
+        feedback:"<strong style='color:#2E7D32'>✓ Правильна відповідь.</strong> Таке рішення підтримує ресурс тіла, який є базовим для відновлення. Коли фізичні потреби задоволені, легше справлятися з навантаженням протягом дня. У моделі BASIC Ph це канал «тіло», який допомагає стабілізувати стан і створює основу для інших ресурсів." },
+      { letter:"В", text:"«Нічого страшного, потерплю до обіду — зараз не до цього».", type:"wrong",
+        feedback:"<strong style='color:#C62828'>✗ Неправильна відповідь.</strong> Ігнорування базових фізичних потреб поступово виснажує ресурс тіла." }
+    ]
+  },
+  {
+    num: 2, total: 5,
+    situation: "Зранку у вас багато користувачів. Черга зростає, і частині з них потрібно видрукувати документи. Саме в цей момент принтер перестає працювати, і ви не розумієте, у чому проблема та скільки часу знадобиться на її розв'язання. Ви відчуваєте напруження і роздратування, але розумієте, що без принтера обслуговування зупиняється, а люди чекають.",
+    question: "Що робите?",
+    options: [
+      { letter:"А", text:"«Пояснюю ситуацію користувачам, прошу колегу допомогти з принтером або підхопити частину черги, а сам / сама паралельно продовжую обслуговування або намагаюся полагодити принтер (залежно від того, з чим допомагає колега)».", type:"correct",
+        feedback:"<strong style='color:#2E7D32'>✓ Правильна відповідь.</strong> Це рішення поєднує кілька ресурсів: звернення по допомогу — соціальні зв'язки; пояснення ситуації — емоції та комунікація; організація процесу — мислення. Таке поєднання каналів у моделі BASIC Ph допомагає зменшити напруження і впоратися з проблемою без надмірного виснаження." },
+      { letter:"Б", text:"«Швидко намагаюся все полагодити, не відволікаючись ні на що інше».", type:"wrong",
+        feedback:"<strong style='color:#C62828'>✗ Неправильна відповідь.</strong> Це виглядає як спроба швидко розв'язати проблему, але при цьому ви ігноруєте інші завдання й власний стан. У такій напрузі складніше мислити чітко, а ресурс виснажується швидше." },
+      { letter:"В", text:"«Продовжую обслуговувати інших користувачів, відкладаючи проблему з\u00A0принтером, хоча розумію, що це створює затримку».", type:"partial",
+        feedback:"<strong style='color:#E65100'>◐ Частково правильно.</strong> Це допомагає частково підтримати процес, але проблема не розв'язується, а напруга накопичується. Ресурс поступово знижується." }
+    ]
+  },
+  {
+    num: 3, total: 5,
+    situation: "До вас підходить користувач і починає обурюватися через штраф за прострочену книгу. Він підвищує голос, перебиває і не дає вам договорити. У\u00A0черзі вже є інші люди, і ви відчуваєте, що починаєте дратуватися.",
+    question: "Що робите?",
+    options: [
+      { letter:"А", text:"«Стараюся твердо й чітко пояснити правила, перебиваючи, щоб швидше повернути контроль над ситуацією».", type:"wrong",
+        feedback:"<strong style='color:#C62828'>✗ Неправильна відповідь.</strong> Це спроба взяти ситуацію під контроль, але перебивання і жорсткий тон можуть підсилювати напруження. Емоційний ресурс витрачається швидше, а конфлікт може загострюватися." },
+      { letter:"Б", text:"«Спокійно визнаю емоції відвідувача і пояснюю ситуацію, зберігаючи чіткість і\u00A0спокій у розмові».", type:"correct",
+        feedback:"<strong style='color:#2E7D32'>✓ Правильна відповідь.</strong> Визнання емоцій допомагає знизити напруження (канал емоцій), а чітке пояснення включає мислення. Збереження спокійного тону допомагає не заразитися напругою і підтримати власний ресурс у ситуації. Це може звучати так: «Розумію, що це може викликати обурення. Давайте я коротко поясню, як це працює і що ми можемо зробити в цій ситуації»." },
+      { letter:"В", text:"«Спокійно пояснюю правила, намагаючись не включатися емоційно і швидше завершити розмову».", type:"partial",
+        feedback:"<strong style='color:#E65100'>◐ Частково правильно.</strong> Це дозволяє зберігати професійність і рухати процес, але емоційна напруга користувача залишається без уваги. Взаємодія може залишатися виснажливою, навіть якщо формально все вирішено." }
+    ]
+  },
+  {
+    num: 4, total: 5,
+    situation: "Наприкінці робочого дня до вас підходить колега і просить підмінити її у ваш вихідний. Таке вже траплялося раніше, і ви кілька разів погоджувалися. Зараз ви відчуваєте втому й розраховували на відпочинок.",
+    question: "Що робите?",
+    options: [
+      { letter:"А", text:"«Спокійно відмовляю і пояснюю, що зараз потребую відновлення».", type:"correct",
+        feedback:"<strong style='color:#2E7D32'>✓ Правильна відповідь.</strong> Це рішення спирається на усвідомлення власних потреб і важливості відпочинку (цінності й переконання), а також на здатність їх відверто озвучити (емоції). Такий підхід допомагає зберігати ресурс і підтримувати баланс між допомогою іншим і турботою про себе." },
+      { letter:"Б", text:"«Відмовляю, але відчуваю провину і ще довго подумки повертаюся до цієї ситуації».", type:"partial",
+        feedback:"<strong style='color:#E65100'>◐ Частково правильно.</strong> Ви зберігаєте свої межі, але внутрішній ресурс все ще витрачається через напруження і переживання. Коли емоції не проговорені або не врегульовані, вони продовжують забирати ресурс, навіть якщо рішення було правильним." },
+      { letter:"В", text:"«Погоджуюся допомогти, відкладаючи свої плани, щоб не підводити колегу».", type:"wrong",
+        feedback:"<strong style='color:#C62828'>✗ Неправильна відповідь.</strong> Це підтримка іншої людини ціною власних ресурсів. Регулярне ігнорування своїх потреб може призводити до накопичення виснаження." }
+    ]
+  },
+  {
+    num: 5, total: 5,
+    situation: "Після напруженого робочого дня ви відчуваєте втому. Вдома ще є дрібні справи, і з'являється бажання просто абстрагуватися й не думати ні про що. Водночас розумієте, що останнім часом не дуже вдається відновлюватися.",
+    question: "Що робите?",
+    options: [
+      { letter:"А", text:"«Просто перемикаюся на домашні справи, щоб відволіктися й не думати про втому».", type:"wrong",
+        feedback:"<strong style='color:#C62828'>✗ Неправильна відповідь.</strong> Зміна діяльності допомагає переключитися, але ресурс при цьому продовжує витрачатися. Без відновлення це може посилювати загальне виснаження." },
+      { letter:"Б", text:"«Йду на прогулянку, спілкуюся або обираю творчу діяльність (музика, малювання, рукоділля)».", type:"correct",
+        feedback:"<strong style='color:#2E7D32'>✓ Правильна відповідь.</strong> Усвідомлений вибір дії допомагає залучати різні ресурси: тіло (рух), соціальні зв'язки (спілкування), уяву і творчість. Поєднання каналів у моделі BASIC Ph сприяє більш повному відновленню після навантаження." },
+      { letter:"В", text:"«Вмикаю серіал або гортаю стрічку соцмереж, щоб трохи розслабитися».", type:"partial",
+        feedback:"<strong style='color:#E65100'>◐ Частково правильно.</strong> Інколи це може допомогти швидко переключитися. Але якщо такі дії стають основним способом відновлення, ресурс не відновлюється повною мірою. Пасивне споживання контенту може підтримувати внутрішню напругу, навіть якщо здається, що ви відпочиваєте." }
+    ]
+  }
+];
+
+var TOTAL = CASES.length;
+var currentCase = 0;
+var correctCount = 0;
+var stepAttempts = [];
+
+function startGame() {
+  document.getElementById('intro').classList.remove('active');
+  document.getElementById('game').classList.add('active');
+  currentCase = 0;
+  correctCount = 0;
+  stepAttempts = Array(TOTAL).fill(0);
+  renderCase();
+}
+
+function renderCase() {
+  var c = CASES[currentCase];
+  document.getElementById('caseProgress').textContent = 'Кейс ' + c.num + ' / ' + c.total;
+  document.getElementById('progressFill').style.width = ((currentCase / TOTAL) * 100) + '%';
+
+  var html = '';
+  html += '<div class="case-num"><span class="case-num-dot">' + c.num + '</span><span class="case-num-label">Кейс ' + c.num + ' із ' + c.total + '</span></div>';
+  html += '<div class="case-box"><p>' + c.situation + '</p></div>';
+  html += '<p class="q-label">' + c.question + '</p>';
+  html += '<div class="options-list">';
+  c.options.forEach(function(opt, idx) {
+    html += '<button class="opt-btn" onclick="selectOpt(' + idx + ')">';
+    html += '<span class="opt-letter">' + opt.letter + '</span>';
+    html += '<span>' + opt.text + '</span>';
+    html += '</button>';
+  });
+  html += '</div>';
+  document.getElementById('caseContent').innerHTML = html;
+  window.scrollTo(0, 0);
+}
+
+function selectOpt(idx) {
+  var opt = CASES[currentCase].options[idx];
+  stepAttempts[currentCase]++;
+  showFeedback(opt.type, opt.text, opt.feedback);
+}
+
+function showFeedback(type, chosenText, feedbackText) {
+  var stripe = document.getElementById('fbStripe');
+  stripe.className = 'fb-stripe ' + type;
+
+  document.getElementById('fbChosen').innerHTML = chosenText;
+  document.getElementById('fbText').innerHTML = feedbackText;
+
+  var footerHtml = '';
+  if (type === 'correct') {
+    if (stepAttempts[currentCase] === 1) correctCount++;
+    var lbl = (currentCase >= TOTAL - 1) ? 'Переглянути результат' : 'Далі →';
+    footerHtml = '<button class="btn-next" onclick="nextCase()">' + lbl + '</button>';
+  } else {
+    footerHtml = '<button class="btn-back" onclick="closeFeedback()">← Повернутися до вибору</button>';
+  }
+  document.getElementById('fbFooter').innerHTML = footerHtml;
+  document.getElementById('fbOverlay').classList.add('active');
+}
+
+function closeFeedback() {
+  document.getElementById('fbOverlay').classList.remove('active');
+}
+
+function nextCase() {
+  document.getElementById('fbOverlay').classList.remove('active');
+  currentCase++;
+  if (currentCase >= TOTAL) {
+    showResult();
+  } else {
+    renderCase();
+  }
+}
+
+function showResult() {
+  document.getElementById('game').classList.remove('active');
+  document.getElementById('result').classList.add('active');
+  document.getElementById('resultNum').textContent = correctCount;
+  window.scrollTo(0, 0);
+}
+
+function restartGame() {
+  document.getElementById('result').classList.remove('active');
+  document.getElementById('intro').classList.add('active');
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
